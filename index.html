@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>در حال انتقال...</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #0b0f1a;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #fff;
+            flex-direction: column;
+            direction: rtl;
+        }
+        .loader-container {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .spinner {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 20px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top: 4px solid #00d4ff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        h2 {
+            font-weight: 400;
+            font-size: 1.6rem;
+            letter-spacing: 1px;
+            margin: 0 0 10px;
+            background: linear-gradient(135deg, #a0e9ff, #6b8cff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        p {
+            font-size: 0.95rem;
+            opacity: 0.7;
+            margin: 0;
+        }
+        .link-hint {
+            margin-top: 20px;
+            font-size: 0.85rem;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 8px 18px;
+            border-radius: 40px;
+            display: inline-block;
+            border: 1px dashed rgba(255, 255, 255, 0.15);
+        }
+        .link-hint a {
+            color: #7aa9ff;
+            text-decoration: none;
+            word-break: break-all;
+        }
+        .link-hint a:hover {
+            text-decoration: underline;
+        }
+        /* در صورت عدم جاوااسکریپت، لینک به صورت مستقیم نمایش داده می‌شود */
+        .fallback-link {
+            margin-top: 30px;
+            padding: 12px 28px;
+            background: #1e2a3a;
+            border-radius: 60px;
+            transition: 0.3s;
+            border: 1px solid #2d4055;
+        }
+        .fallback-link a {
+            color: #b0d0ff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .fallback-link a:hover {
+            color: #fff;
+            border-color: #4a7bff;
+        }
+        /* مخفی کردن لینک پشتیبان در حالت عادی (js فعال) */
+        .fallback-link {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="loader-container">
+        <div class="spinner"></div>
+        <h2>در حال انتقال</h2>
+        <p>لطفاً چند لحظه صبر کنید...</p>
+        <div class="link-hint">
+            🔗 <span>مقصد: </span><a href="https://ble.ir/moochisooshi/" target="_blank">ble.ir/moochisooshi/</a>
+        </div>
+        <!-- در صورت عدم پشتیبانی جاوااسکریپت، این بخش مخفی می‌ماند (با استایل display:none) -->
+        <div class="fallback-link">
+            <a href="https://ble.ir/moochisooshi/" id="fallbackLink">ورود به لینک ble.ir/moochisooshi/</a>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // هدف نهایی
+            const targetUrl = "https://ble.ir/moochisooshi/";
+
+            // 1. نمایش لینک پشتیبان در صورت غیرفعال بودن جاوااسکریپت (اما با JS فعال، آن را مخفی می‌کنیم)
+            //    ولی در اینجا کاری نمی‌کنیم چون استایل display:none آن را مخفی کرده.
+            //    اگر بخواهیم در صورت خطا یا تاخیر، نمایش دهیم می‌توانیم اما نیازی نیست.
+
+            // 2. تابع انتقال با ریدایرکت
+            function redirectNow() {
+                window.location.href = targetUrl;
+            }
+
+            // 3. تاخیر کوتاه برای نمایش افکت (اختیاری) - 800 میلی‌ثانیه
+            //    اما برای اطمینان از اجرا، بلافاصله هم می‌توان ریدایرکت کرد.
+            //    ترکیب: ابتدا یک تایمر کوتاه برای نمایش صفحه، سپس ریدایرکت.
+            //    در صورت تمایل به ریدایرکت فوری، خط زیر را فعال کنید:
+            //    window.location.replace(targetUrl);
+            
+            // اما برای تجربه بهتر، نیم ثانیه صبر می‌کنیم و سپس ریدایرکت می‌کنیم
+            setTimeout(function() {
+                redirectNow();
+            }, 600); // 0.6 ثانیه
+
+            // (اختیاری) در صورتی که کاربر روی صفحه کلیک کند یا هر رویدادی، ریدایرکت فوری شود
+            // اما نیازی نیست.
+
+            // همچنین اگر صفحه برای هر دلیل بارگذاری مجدد شود، باز هم ریدایرکت می‌شود.
+            // اما برای جلوگیری از حلقه، از replace استفاده می‌کنیم (در redirectNow از href استفاده کردیم که تاریخچه را نگه می‌دارد)
+            // بهتر است از window.location.replace استفاده کنیم تا دکمه بازگشت به این صفحه نخورد.
+            // بنابراین تابع redirectNow را اصلاح می‌کنیم:
+            function redirectNowReplace() {
+                window.location.replace(targetUrl);
+            }
+
+            // بازنویسی تایمر با replace
+            setTimeout(function() {
+                redirectNowReplace();
+            }, 600);
+
+            // همچنین اگر کاربر قبل از اتمام تایمر، کلیک یا اقدامی انجام داد، ما دوباره ریدایرکت نمی‌کنیم.
+            // ولی برای اطمینان، یک event listener برای بارگذاری کامل صفحه هم می‌گذاریم:
+            window.addEventListener('load', function() {
+                // اگر تایمر قبلی اجرا نشده (مثلاً به دلیل اختلال)، یکبار دیگر تلاش می‌کنیم
+                // ولی با یک تاخیر بسیار کوتاه
+                setTimeout(function() {
+                    // بررسی می‌کنیم که آیا هنوز در این صفحه هستیم (آدرس تغییر نکرده)
+                    if (window.location.href.indexOf('ble.ir/moochisooshi/') === -1) {
+                        window.location.replace(targetUrl);
+                    }
+                }, 300);
+            });
+
+            // در صورت پشتیبانی از history API، می‌توانیم جلوگیری کنیم از بازگشت
+            // اما نیازی نیست.
+
+        })();
+    </script>
+
+    <!-- 
+        نکته: برای اطمینان از اجرا در همه مرورگرها، یک متای رفرش نیز می‌توان اضافه کرد
+        اما با جاوااسکریپت و ریدایرکت، نیازی نیست. 
+        با این حال برای مواردی که JS غیرفعال است، متای رفرش مفید است.
+    -->
+    <noscript>
+        <!-- اگر جاوااسکریپت غیرفعال باشد، این متا کار می‌کند -->
+        <meta http-equiv="refresh" content="1; url=https://ble.ir/moochisooshi/">
+        <!-- همچنین نمایش یک لینک ساده -->
+        <div style="position:fixed;bottom:30px;left:0;right:0;text-align:center;background:#111;padding:15px;border-top:1px solid #333;z-index:999;">
+            <a href="https://ble.ir/moochisooshi/" style="color:#8ab4ff;font-size:1.2rem;">برای ورود کلیک کنید: ble.ir/moochisooshi/</a>
+        </div>
+    </noscript>
+
+</body>
+</html>
